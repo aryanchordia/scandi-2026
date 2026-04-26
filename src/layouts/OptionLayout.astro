@@ -1,0 +1,157 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  code: string;
+  title: string;
+  subtitle: string;
+  countries: string[];
+  cities: string[];
+  vibe: string[];
+  intensity: string;
+}
+
+const { code, title, subtitle, countries, cities, vibe, intensity } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title={title} description={subtitle}>
+  <article class="option-page">
+
+    <header class="option-header container">
+      <div class="option-eyebrow">
+        <span class="tag">Option {code}</span>
+        <span class="option-dates">Aug 22–29, 2026</span>
+      </div>
+
+      <h1 class="option-title">{title}</h1>
+
+      <p class="option-lead">{subtitle}</p>
+
+      <div class="option-meta-row">
+        <div class="meta-item">
+          <span class="meta-label">Countries</span>
+          <span class="meta-value">{countries.join(', ')}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Cities / Regions</span>
+          <span class="meta-value">{cities.join(' → ')}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Vibe</span>
+          <span class="meta-value">{vibe.join(' · ')}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Intensity</span>
+          <span class="meta-value">{intensity}</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="option-divider"></div>
+
+    <div class="option-body container">
+      <div class="content-width prose">
+        <slot />
+      </div>
+    </div>
+
+    <div class="option-back container">
+      <a href={base} class="back-link">← Back to all options</a>
+    </div>
+
+  </article>
+</BaseLayout>
+
+<style>
+.option-page {
+  padding-top: 3.5rem;
+}
+
+.option-header {
+  max-width: 860px;
+  margin: 0 auto 2.5rem;
+}
+
+.option-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.option-dates {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.option-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 1.25rem;
+}
+
+.option-lead {
+  font-size: 1.1875rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+  max-width: 65ch;
+  margin-bottom: 2rem;
+}
+
+.option-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.meta-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+}
+
+.meta-value {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.option-divider {
+  height: 1px;
+  background: var(--color-border);
+  max-width: var(--max-width);
+  margin: 0 auto 3.5rem;
+}
+
+.option-body {
+  padding-bottom: var(--spacing-lg);
+}
+
+.option-back {
+  padding-bottom: var(--spacing-lg);
+}
+
+.back-link {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  transition: color 0.2s;
+}
+
+.back-link:hover { color: var(--color-text); }
+</style>

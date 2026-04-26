@@ -1,0 +1,154 @@
+---
+interface Props {
+  code: string;
+  title: string;
+  subtitle: string;
+  countries: string[];
+  cities: string[];
+  vibe: string[];
+  intensity: string;
+  headlineStat: string;
+  slug: string;
+}
+
+const { code, title, subtitle, countries, cities, vibe, intensity, headlineStat, slug } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<article class="option-card">
+  <a href={`${base}/options/${slug}`} class="card-link">
+    <div class="card-meta">
+      <span class="tag">Option {code}</span>
+      <span class="card-stat">{headlineStat}</span>
+    </div>
+
+    <h2 class="card-title">{title}</h2>
+    <p class="card-subtitle">{subtitle}</p>
+
+    <div class="card-tags">
+      {vibe.map(v => <span class="vibe-chip">{v}</span>)}
+    </div>
+
+    <div class="card-footer">
+      <div class="card-meta-row">
+        <span class="meta-pair"><span class="meta-label">Countries</span><span class="meta-val">{countries.join(', ')}</span></span>
+        <span class="meta-pair"><span class="meta-label">Intensity</span><span class="meta-val">{intensity}</span></span>
+      </div>
+      <span class="card-read">View itinerary →</span>
+    </div>
+  </a>
+</article>
+
+<style>
+.option-card {
+  border-bottom: 1px solid var(--color-border);
+  padding: 2.25rem 0;
+}
+
+.option-card:first-child {
+  border-top: 1px solid var(--color-border);
+}
+
+.card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.875rem;
+}
+
+.card-stat {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.card-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.375rem, 3vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+  transition: color 0.2s;
+}
+
+.card-link:hover .card-title {
+  color: var(--color-accent);
+}
+
+.card-subtitle {
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin: 0 0 1.25rem;
+  max-width: 70ch;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+}
+
+.vibe-chip {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.2em 0.65em;
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.card-meta-row {
+  display: flex;
+  gap: 1.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.meta-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.meta-label {
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.meta-val {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.card-read {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--color-accent);
+  white-space: nowrap;
+}
+</style>

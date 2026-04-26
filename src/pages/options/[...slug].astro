@@ -1,0 +1,28 @@
+---
+import { getCollection, render } from 'astro:content';
+import OptionLayout from '../../layouts/OptionLayout.astro';
+
+export async function getStaticPaths() {
+  const allOptions = await getCollection('options');
+  return allOptions.map(option => ({
+    params: { slug: option.id },
+    props: { option },
+  }));
+}
+
+const { option } = Astro.props;
+const { Content } = await render(option);
+---
+
+<OptionLayout
+  code={option.data.code}
+  title={option.data.title}
+  subtitle={option.data.subtitle}
+  countries={option.data.countries}
+  cities={option.data.cities}
+  vibe={option.data.vibe}
+  intensity={option.data.intensity}
+  costTier={option.data.costTier}
+>
+  <Content />
+</OptionLayout>

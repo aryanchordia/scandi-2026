@@ -1,0 +1,168 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="About" description="Who's on this trip, when, and how to choose.">
+  <div class="about-page">
+
+    <div class="container content-width">
+      <header class="about-header">
+        <p class="page-kicker">The Trip</p>
+        <h1 class="page-title">Who, When & Why</h1>
+      </header>
+
+      <div class="about-body prose">
+        <p>
+          August 22–29, 2026. Eight days somewhere up north. Four people, two cities of origin,
+          one group chat that's been going in circles for months. This site exists to stop the
+          loops and make a real decision.
+        </p>
+
+        <h2>The Travelers</h2>
+
+        <div class="traveler-grid">
+          <div class="traveler-card">
+            <span class="traveler-label">Flying from</span>
+            <span class="traveler-city">Austin, TX</span>
+            <span class="traveler-names">Aryan + Fiancée</span>
+            <span class="traveler-note">AUS → hub → Scandinavia. ~11–14h total.</span>
+          </div>
+          <div class="traveler-card">
+            <span class="traveler-label">Flying from</span>
+            <span class="traveler-city">London, UK</span>
+            <span class="traveler-names">Her Sister + Husband</span>
+            <span class="traveler-note">LHR/LCY → direct flights available to most Scandi cities. ~2–3h.</span>
+          </div>
+        </div>
+
+        <h2>Dates</h2>
+
+        <p>
+          <strong>Arrival: Saturday Aug 22.</strong> <strong>Departure: Saturday Aug 29.</strong>
+          That's 7 full nights, 8 calendar days. In August, Scandinavia runs 17–19+ hours of daylight —
+          especially in Norway and Iceland — so every day is long and every evening is golden.
+        </p>
+
+        <h2>What We're Looking For</h2>
+
+        <p>
+          We're young and want the real experience — not a packaged tour. Great food, interesting
+          architecture, being outdoors, stumbling into something unexpected. Some nights where the
+          city is alive and some mornings where it's just the four of us and a view. Not too
+          scheduled, not too loose.
+        </p>
+
+        <h2>How to Decide</h2>
+
+        <p>
+          Four options are on the table. Each has a distinct character:
+        </p>
+
+        <ul>
+          <li><strong>Option A — The Capitals Triangle:</strong> foodie, design, nightlife. Three iconic cities, easy logistics, no compromises on comfort.</li>
+          <li><strong>Option B — Fjord Country:</strong> the dramatic one. Bergen, fjords, possibly Lofoten. You'll work for the views but they'll stay with you forever.</li>
+          <li><strong>Option C — Iceland:</strong> the wildcard. Technically not Scandinavia, but glaciers, geysers, midnight sun, and Sky Lagoon. Nothing else like it.</li>
+          <li><strong>Option D — Baltic Sampler:</strong> four countries in seven nights. Ends with an overnight ferry — the kind of thing you talk about for years.</li>
+        </ul>
+
+        <p>
+          Read each option in full, look at the <a href={`${base}/compare`} class="inline-link">comparison page</a>,
+          and then send a voice note. That's probably how this ends.
+        </p>
+
+        <h2>Constraints Worth Naming</h2>
+
+        <ul>
+          <li>Austin pair needs a connecting flight — a meeting-point city matters. Copenhagen, Oslo, and Reykjavík all have good direct/one-stop routes from AUS.</li>
+          <li>London pair can go direct to almost every Scandi capital in under 3 hours.</li>
+          <li>Norway and Iceland skew more expensive. Denmark and Sweden are premium but manageable. Budget accordingly.</li>
+          <li>August is peak season everywhere — book accommodation early once a decision is made.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</BaseLayout>
+
+<style>
+.about-page { padding: 4rem 0 var(--spacing-xl); }
+
+.about-header {
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.page-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-accent);
+  margin-bottom: 1rem;
+}
+
+.page-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.about-body { padding-top: 0.5rem; }
+
+.traveler-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.traveler-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-accent);
+  border-radius: 4px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.traveler-label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+}
+
+.traveler-city {
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  line-height: 1.1;
+  margin-top: 0.2rem;
+}
+
+.traveler-names {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.traveler-note {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  margin-top: 0.25rem;
+  line-height: 1.5;
+}
+
+.inline-link {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+</style>

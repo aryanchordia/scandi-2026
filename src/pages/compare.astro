@@ -1,0 +1,356 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const allOptions = await getCollection('options');
+const sorted = allOptions.sort((a, b) => a.data.order - b.data.order);
+const base = import.meta.env.BASE_URL;
+
+const VIBE_LABELS = ['Foodie', 'Nature', 'Design', 'Nightlife', 'Wellness', 'Adventure', 'Relaxed', 'Intense'];
+
+function chipClass(opt: typeof sorted[0], label: string) {
+  const chips = opt.data.vibeChips ?? [];
+  const found = chips.find(c => c.label === label);
+  if (!found) return 'chip--skip';
+  return found.level === 'strong' ? 'chip--strong' : found.level === 'some' ? 'chip--some' : 'chip--skip';
+}
+
+const intensityMap: Record<string, string> = { 'Low': 'Chill', 'Medium': 'Active', 'High': 'Ambitious' };
+---
+
+<BaseLayout title="Compare" description="Side-by-side comparison of all four Scandi 2026 itinerary options.">
+  <div class="compare-page">
+
+    <header class="page-header container">
+      <p class="page-kicker">Decision time</p>
+      <h1 class="page-title">Compare All Options</h1>
+      <p class="page-lead">
+        Four ways to spend a week up north. Read the vibe, check the intensity, pick the one that feels right.
+      </p>
+
+      <div class="stat-row">
+        {sorted.map(opt => (
+          <div class="stat-tile">
+            <span class="stat-code">Option {opt.data.code}</span>
+            <span class="stat-headline">{opt.data.headlineStat}</span>
+            <span class="stat-title-small">{opt.data.title}</span>
+          </div>
+        ))}
+      </div>
+    </header>
+
+    <div class="options-list container">
+
+      {sorted.map(opt => (
+        <div class="option-row">
+          <div class="option-row-header">
+            <div class="option-row-left">
+              <h2 class="option-row-name">
+                <span class="option-code-badge">Option {opt.data.code}</span>
+                {opt.data.title}
+              </h2>
+              <div class="option-row-meta">
+                <span>{opt.data.countries.join(' · ')}</span>
+                <span class="sep">·</span>
+                <span>{intensityMap[opt.data.intensity]}</span>
+              </div>
+            </div>
+            <a href={`${base}/options/${opt.id}`} class="option-row-link">Read full plan →</a>
+          </div>
+
+          <div class="chips-row">
+            {VIBE_LABELS.map(label => (
+              <div class={`vibe-chip ${chipClass(opt, label)}`}>
+                <span class="chip-label">{label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+
+    </div>
+
+    <div class="matrix-section container">
+      <h2 class="matrix-title">At a Glance</h2>
+      <div class="matrix-table">
+        <div class="matrix-header">
+          <div class="matrix-cell matrix-label-cell"></div>
+          {sorted.map(opt => (
+            <div class="matrix-cell matrix-col-head">Option {opt.data.code}</div>
+          ))}
+        </div>
+
+        {[
+          { label: 'Countries', key: (o: typeof sorted[0]) => o.data.countries.join(', ') },
+          { label: 'Cities / Route', key: (o: typeof sorted[0]) => o.data.cities.join(' → ') },
+          { label: 'Intensity', key: (o: typeof sorted[0]) => o.data.intensity },
+          { label: 'Best for', key: (o: typeof sorted[0]) => o.data.vibe.slice(0, 2).join(' + ') },
+        ].map(row => (
+          <div class="matrix-row">
+            <div class="matrix-cell matrix-label-cell">{row.label}</div>
+            {sorted.map(opt => (
+              <div class="matrix-cell">{row.key(opt)}</div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+
+  </div>
+</BaseLayout>
+
+<style>
+.compare-page { padding-bottom: var(--spacing-xl); }
+
+/* ── Header ── */
+.page-header {
+  padding: 4rem 0 3rem;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 0;
+}
+
+.page-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-accent);
+  margin-bottom: 1rem;
+}
+
+.page-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+  color: var(--color-text);
+}
+
+.page-lead {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  max-width: 52ch;
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+}
+
+/* ── Stat tiles ── */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.stat-tile {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-accent);
+  border-radius: 4px;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.stat-code {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+}
+
+.stat-headline {
+  font-family: var(--font-serif);
+  font-size: 1.625rem;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.1;
+}
+
+.stat-title-small {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+/* ── Option rows ── */
+.options-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.option-row {
+  padding: 2.5rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.option-row-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.option-row-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.option-row-name {
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.option-code-badge {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  border-radius: 2px;
+  padding: 0.2em 0.5em;
+}
+
+.option-row-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.sep { opacity: 0.4; }
+
+.option-row-link {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s;
+  padding-top: 0.25rem;
+}
+
+.option-row-link:hover { color: var(--color-accent); }
+
+/* ── Vibe chips ── */
+.chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.vibe-chip {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: var(--color-surface);
+  min-width: 100px;
+}
+
+.chip-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+.chip--strong {
+  border-color: var(--color-accent);
+  background: var(--color-accent-light);
+}
+.chip--strong .chip-label { color: var(--color-accent); }
+
+.chip--some {
+  border-color: var(--color-border);
+}
+.chip--some .chip-label { color: var(--color-text-muted); }
+
+.chip--skip {
+  opacity: 0.3;
+  border-style: dashed;
+}
+
+/* ── Matrix ── */
+.matrix-section {
+  padding: 3rem 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.matrix-title {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.matrix-table {
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  overflow: hidden;
+  overflow-x: auto;
+}
+
+.matrix-header,
+.matrix-row {
+  display: grid;
+  grid-template-columns: 130px repeat(4, 1fr);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.matrix-row:last-child { border-bottom: none; }
+
+.matrix-cell {
+  padding: 0.875rem 1rem;
+  font-size: 0.875rem;
+  color: var(--color-text);
+  border-right: 1px solid var(--color-border);
+  line-height: 1.4;
+}
+
+.matrix-cell:last-child { border-right: none; }
+
+.matrix-label-cell {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  background: var(--color-bg);
+}
+
+.matrix-col-head {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+  background: var(--color-accent-light);
+}
+
+.matrix-header .matrix-label-cell {
+  background: var(--color-bg);
+}
+
+@media (max-width: 600px) {
+  .stat-row { grid-template-columns: repeat(2, 1fr); }
+  .option-row-header { flex-direction: column; }
+  .option-row-link { padding-top: 0; }
+  .matrix-header, .matrix-row { grid-template-columns: 100px repeat(4, minmax(120px, 1fr)); }
+}
+</style>

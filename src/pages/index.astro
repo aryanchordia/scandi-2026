@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import OptionCard from '../components/OptionCard.astro';
+import { getCollection } from 'astro:content';
+
+const allOptions = await getCollection('options');
+const sorted = allOptions.sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout>
+  <div class="home-page">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <p class="hero-kicker">Scandinavia · August 2026</p>
+          <h1 class="hero-headline">
+            <em>Eight days.</em><br />
+            <em>Four travelers.</em><br />
+            One choice to make.
+          </h1>
+          <p class="hero-body">
+            Austin meets London somewhere up north. Four distinct trip concepts — from fjord hikes to
+            Baltic ferry nights — laid out so the group can compare, debate, and decide.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Options -->
+    <section class="options-section">
+      <div class="container">
+
+        <div class="section-header">
+          <h2 class="section-title">The Options</h2>
+          <span class="section-count">{sorted.length} itineraries</span>
+        </div>
+
+        <div class="option-list">
+          {sorted.map(opt => (
+            <OptionCard
+              code={opt.data.code}
+              title={opt.data.title}
+              subtitle={opt.data.subtitle}
+              countries={opt.data.countries}
+              cities={opt.data.cities}
+              vibe={opt.data.vibe}
+              intensity={opt.data.intensity}
+              headlineStat={opt.data.headlineStat}
+              slug={opt.id}
+            />
+          ))}
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+</BaseLayout>
+
+<style>
+.hero {
+  padding: 5rem 0 4rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.hero-inner {
+  max-width: 680px;
+}
+
+.hero-kicker {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-accent);
+  margin-bottom: 1.25rem;
+}
+
+.hero-headline {
+  font-family: var(--font-serif);
+  font-size: clamp(2.75rem, 7vw, 5rem);
+  font-weight: 700;
+  line-height: 1.0;
+  letter-spacing: -0.04em;
+  color: var(--color-text);
+  margin-bottom: 1.75rem;
+}
+
+.hero-headline em {
+  font-style: italic;
+  color: var(--color-accent);
+}
+
+.hero-body {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--color-text-muted);
+  max-width: 55ch;
+  margin: 0;
+}
+
+.options-section {
+  padding: 3.5rem 0;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0;
+}
+
+.section-title {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-text-muted);
+}
+
+.section-count {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  opacity: 0.6;
+}
+</style>
